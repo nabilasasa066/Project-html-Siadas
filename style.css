@@ -1,0 +1,630 @@
+/* ===== GLOBAL ===== */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  background: #f5f6fa;
+  line-height: 1.6;
+  color: #333;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+h1 {
+  color: #2c3e50;
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 28px;
+}
+
+h1 + p {
+  color: #7f8c8d;
+  margin-bottom: 30px;
+}
+
+/* ===== SECTIONS ===== */
+#perangkingan-section,
+#pakar-section {
+  display: none;
+}
+
+#peramalan-section {
+  display: flex;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar,
+.ramal-sidebar {
+  width: 220px;
+  background: #2c3e50;
+  color: white;
+  min-height: 100vh;
+  padding: 20px 0;
+  position: fixed;
+  left: 0;
+  top: 0;
+  overflow-y: auto;
+}
+
+.sidebar h2,
+.ramal-sidebar h2 {
+  text-align: center;
+  margin: 0;
+  font-size: 18px;
+  padding: 20px 10px;
+  border-bottom: 2px solid #34495e;
+  margin-bottom: 30px;
+}
+
+.menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu li {
+  padding: 14px 20px;
+  cursor: pointer;
+  transition: 0.2s background-color;
+  border-left: 4px solid transparent;
+}
+
+.menu li:hover,
+.menu li.active {
+  background: #34495e;
+  border-left-color: #3498db;
+}
+
+/* ===== CONTENT ===== */
+.content,
+.ramal-content,
+.rangking-content {
+  margin-left: 220px;
+  flex: 1;
+  padding: 30px;
+  background: #f5f6fa;
+  min-height: 100vh;
+}
+
+.pakar-form-container {
+  margin-left: 0;
+  padding: 40px 20px;
+}
+
+/* ===== CARD ===== */
+.card,
+.ramal-card,
+.rangking-card {
+  background: white;
+  border: 1px solid #ecf0f1;
+  border-radius: 10px;
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.card h3,
+.ramal-card h3,
+.rangking-card h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: #2c3e50;
+  font-size: 18px;
+}
+
+.card p,
+.ramal-card p,
+.rangking-card p {
+  color: #7f8c8d;
+  margin: 10px 0;
+}
+
+/* ===== INPUT FIELDS ===== */
+select,
+input[type="text"],
+input[type="number"],
+input[type="file"] {
+  width: 100%;
+  max-width: 300px;
+  padding: 10px 12px;
+  margin: 10px 10px 10px 0;
+  border: 1px solid #bdc3c7;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: 0.3s all;
+  background: white;
+}
+
+select:focus,
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="file"]:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+}
+
+input[type="number"]:not(.bobot) {
+  width: 150px;
+  text-align: center;
+}
+
+/* ===== CHART CANVAS ===== */
+#chartCanvas {
+  width: 100% !important;
+  height: 300px !important;
+  max-width: 100%;
+  border-radius: 8px;
+  background: white;
+}
+
+/* ===== HIDDEN ELEMENTS ===== */
+#hasilCard,
+#rankingCard {
+  display: none;
+}
+
+/* ===== BUTTON ===== */
+.process-btn,
+button {
+  width: 100%;
+  max-width: 300px;
+  background: #2c3e50;
+  color: white;
+  padding: 12px 20px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s all;
+  font-weight: 500;
+}
+
+.process-btn:hover,
+button:hover {
+  background: #34495e;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.process-btn:active,
+button:active {
+  transform: translateY(1px);
+}
+
+/* ===== SUBMIT BUTTON ===== */
+.submit-btn {
+  margin-top: 25px;
+  width: 100%;
+  padding: 14px 0;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  background: #3498db;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s background-color;
+}
+
+.submit-btn:hover {
+  background: #2980b9;
+}
+
+/* ===== TABLE ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  background: white;
+}
+
+table th {
+  background: #34495e;
+  color: white;
+  padding: 12px 15px;
+  text-align: left;
+  font-weight: 600;
+  border: 1px solid #2c3e50;
+}
+
+table td {
+  padding: 12px 15px;
+  border: 1px solid #ecf0f1;
+  text-align: center;
+}
+
+table tbody tr:hover {
+  background: #f8f9fa;
+}
+
+table tbody tr:nth-child(even) {
+  background: #f5f6fa;
+}
+
+/* ===== CRITERIA TABLE ===== */
+.criteria-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  background: white;
+}
+
+.criteria-table thead {
+  background: #34495e;
+  color: white;
+}
+
+.criteria-table th {
+  padding: 12px 15px;
+  text-align: left;
+  font-weight: 600;
+  border: 1px solid #2c3e50;
+}
+
+.criteria-table td {
+  padding: 12px 15px;
+  border: 1px solid #ecf0f1;
+}
+
+.criteria-table input[type="number"] {
+  width: 100px !important;
+  max-width: 100% !important;
+  padding: 8px;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  text-align: center;
+}
+
+.criteria-actions {
+  text-align: center;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #ecf0f1;
+}
+
+.criteria-actions button {
+  width: auto;
+  max-width: none;
+  background: #2c3e50;
+  color: white;
+  padding: 12px 30px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  border: none;
+}
+
+.criteria-actions button:hover {
+  background: #34495e;
+}
+
+.criteria-actions button:disabled {
+  background: #bdc3c7;
+  cursor: not-allowed;
+}
+
+.total-bobot {
+  text-align: right;
+  font-weight: bold;
+  margin-top: 15px;
+  padding: 15px;
+  background: #f0f3f7;
+  border-radius: 6px;
+  color: #2c3e50;
+  font-size: 16px;
+}
+
+.total-bobot.over {
+  color: #e74c3c;
+  background: #fadbd8;
+}
+
+.total-bobot.perfect {
+  color: #27ae60;
+  background: #d5f4e6;
+}
+
+/* ===== PAKAR SIDEBAR ===== */
+.pakar-sidebar {
+  width: 220px;
+  background: #2c3e50;
+  color: white;
+  min-height: 100vh;
+  padding: 20px 0;
+  position: fixed;
+  left: 0;
+  top: 0;
+  overflow-y: auto;
+}
+
+.pakar-sidebar h2 {
+  text-align: center;
+  margin: 0;
+  font-size: 18px;
+  padding: 20px 10px;
+  border-bottom: 2px solid #34495e;
+  margin-bottom: 30px;
+}
+
+/* ===== PAKAR CONTENT ===== */
+.pakar-content {
+  margin-left: 220px;
+  flex: 1;
+  padding: 30px;
+  background: #f5f6fa;
+  min-height: 100vh;
+}
+
+/* ===== PAKAR CARD ===== */
+.pakar-card {
+  background: white;
+  border: 1px solid #ecf0f1;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.pakar-card h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: #2c3e50;
+  font-size: 16px;
+}
+
+.pakar-card p {
+  color: #7f8c8d;
+  margin: 0;
+}
+
+/* ===== PAKAR FORM ===== */
+.pakar-form {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  margin-bottom: 30px;
+}
+
+.question-area {
+  margin-bottom: 30px;
+}
+
+.question-block {
+  display: flex;
+  margin-bottom: 30px;
+  padding: 25px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border-left: 4px solid #3498db;
+}
+
+.question-block:last-child {
+  margin-bottom: 0;
+}
+
+.question-text {
+  margin: 0 0 15px 0;
+  color: #2c3e50;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  padding: 12px 15px;
+  border: 2px solid #ecf0f1;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: white;
+  margin: 0;
+}
+
+.choice:hover {
+  border-color: #3498db;
+  background: #f0f3f7;
+}
+
+.choice input[type="radio"] {
+  margin: 0 12px 0 0;
+  cursor: pointer;
+  transform: scale(1.2);
+}
+
+.choice label {
+  font-size: 14px;
+  line-height: 1.4;
+  color: #34495e;
+  cursor: pointer;
+  margin: 0;
+}
+
+/* ===== SUBMIT BUTTON ===== */
+.submit-btn {
+  display: block;
+  margin: 30px auto;
+  padding: 15px 40px;
+  background: #3498db;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+  background: #2980b9;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+/* ===== PAKAR ACTIONS ===== */
+.pakar-actions {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.pakar-reset-btn {
+  padding: 12px 30px;
+  background: #454e4e;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.pakar-reset-btn:hover {
+  background: #7f8c8d;
+}
+
+/* ===== RESULT CONTAINER ===== */
+.result-container {
+  margin-top: 30px;
+}
+
+.result-card {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.result-card h3 {
+  color: #2c3e50;
+  margin-bottom: 20px;
+}
+
+.dominant-result {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.result-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.result-table th {
+  background: #34495e;
+  color: white;
+  padding: 15px;
+  text-align: left;
+  font-weight: 600;
+  border: none;
+}
+
+.result-table td {
+  padding: 15px;
+  border-bottom: 1px solid #ecf0f1;
+  text-align: center;
+}
+
+.result-table tr:last-child td {
+  border-bottom: none;
+}
+
+.result-table tr:hover td {
+  background: #f8f9fa;
+}
+
+.retake-btn {
+  margin-top: 25px;
+  padding: 12px 25px;
+  background: #2c3e50;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s background-color;
+}
+
+.retake-btn:hover {
+  background: #34495e;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .sidebar,
+  .ramal-sidebar,
+  .pakar-sidebar {
+    width: 100%;
+    min-height: auto;
+    position: relative;
+  }
+
+  .content,
+  .ramal-content,
+  .rangking-content,
+  .pakar-content {
+    margin-left: 0;
+    padding: 20px;
+  }
+
+  select,
+  input[type="text"],
+  input[type="number"],
+  input[type="file"] {
+    max-width: 100%;
+  }
+
+  .process-btn,
+  button {
+    max-width: 100%;
+  }
+
+  .pakar-form {
+    padding: 20px;
+  }
+
+  .question-block {
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .question-number {
+    margin-right: 0;
+    margin-bottom: 15px;
+    align-self: flex-start;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .pakar-submit-btn,
+  .pakar-reset-btn {
+    width: 100%;
+  }
+
+  .result-card {
+    padding: 20px;
+  }
+}

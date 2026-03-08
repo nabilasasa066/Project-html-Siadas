@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nilai Siswa Kita</title>
+
+<!-- Library -->
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= PERAMALAN ================= -->
+
+<div class="ramal-container" id="peramalan-section">
+
+  <div class="ramal-sidebar">
+    <h2>Nilai Siswa Kita</h2>
+    <ul class="menu">
+      <li class="active" onclick="showSection('peramalan')">📈 Peramalan</li>
+      <li onclick="showSection('perangkingan')">🏆 Perangkingan</li>
+      <li onclick="showSection('pakar')">🧠 Sistem Pakar</li>
+    </ul>
+  </div>
+
+  <div class="ramal-content">
+
+    <h1>Peramalan</h1>
+    <p>Upload Data Excel (Nama Siswa, Mata Pelajaran, Bulan, Nilai Aktual)</p>
+
+    <div class="card">
+      <h3>Unggah Data</h3>
+      <input type="file" id="fileInputRamal">
+    </div>
+
+    <select id="namaSiswa">
+      <option value="" disabled selected>Nama Siswa</option>
+    </select>
+
+    <select id="mataPelajaran">
+      <option value="" disabled selected>Mata Pelajaran</option>
+    </select>
+
+    <input type="number" id="alpha" placeholder="Smoothing Constant (α)" step="0.1" min="0" max="1">
+
+    <button class="process-btn" onclick="prosesPeramalan()">Proses Peramalan</button>
+
+    <div class="card">
+      <h3>Grafik Aktual vs Peramalan</h3>
+      <canvas id="chartCanvas" height="120"></canvas>
+    </div>
+
+    <div class="ramal-card">
+
+      <h3>Hasil Peramalan (Tabel)</h3>
+
+      <table id="resultTable">
+        <thead>
+          <tr>
+            <th>Bulan</th>
+            <th id="thAktual">Nilai Aktual</th>
+            <th id="thRamal">Hasil Peramalan</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <button class="process-btn" onclick="exportExcel()">Export Excel</button>
+
+      <div id="akurasi" style="margin-top:15px; font-weight:bold;"></div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- ================= PERANGKINGAN ================= -->
+
+<div class="rangking-container" id="perangkingan-section">
+
+  <div class="sidebar">
+    <h2>Nilai Siswa Kita</h2>
+    <ul class="menu">
+      <li onclick="showSection('peramalan')">📈 Peramalan</li>
+      <li class="active" onclick="showSection('perangkingan')">🏆 Perangkingan</li>
+      <li onclick="showSection('pakar')">🧠 Sistem Pakar</li>
+    </ul>
+  </div>
+
+  <div class="rangking-content">
+
+    <h1>Rekap & Penentuan Siswa Terbaik</h1>
+
+    <div class="rangking-card">
+      <h3>Unggah Data</h3>
+      <p>
+        Upload file Excel berisi kolom: 
+        <b>Nama Siswa</b>, 
+        <b>Matematika</b>, 
+        <b>IPA</b>, 
+        <b>IPS</b>, 
+        <b>Bahasa</b>, 
+        <b>Kehadiran</b>, 
+        dan <b>Prestasi</b>.
+      </p>
+      <input type="file" id="fileInputRank">
+    </div>
+
+    <div class="rangking-card" id="hasilCard">
+
+      <h3>Rekap Rata-rata Nilai Siswa dalam 1 Tahun</h3>
+
+      <table id="rekapTable">
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Nama Siswa</th>
+            <th>Matematika</th>
+            <th>IPA</th>
+            <th>IPS</th>
+            <th>Bahasa</th>
+            <th>Kehadiran (%)</th>
+            <th>Prestasi</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+    </div>
+
+    <div class="rangking-card" id="kriteriaCard">
+
+      <table class="criteria-table">
+        <thead>
+          <tr>
+            <th>Kriteria</th>
+            <th>Bobot (%)</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <td>Nilai Matematika</td>
+            <td><input type="number" min="0" max="100" id="bobotMatematika" class="bobot"></td>
+          </tr>
+
+          <tr>
+            <td>Nilai IPA</td>
+            <td><input type="number" min="0" max="100" id="bobotIpa" class="bobot"></td>
+          </tr>
+
+          <tr>
+            <td>Nilai IPS</td>
+            <td><input type="number" min="0" max="100" id="bobotIps" class="bobot"></td>
+          </tr>
+
+          <tr>
+            <td>Nilai Bahasa</td>
+            <td><input type="number" min="0" max="100" id="bobotBahasa" class="bobot"></td>
+          </tr>
+
+          <tr>
+            <td>Kehadiran</td>
+            <td><input type="number" min="0" max="100" id="bobotKehadiran" class="bobot"></td>
+          </tr>
+
+          <tr>
+            <td>Prestasi</td>
+            <td><input type="number" min="0" max="100" id="bobotPrestasi" class="bobot"></td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+      <div class="total-bobot">
+        Total Bobot: <span id="totalBobot">0</span>% <span id="statusIndicator" style="margin-left: 10px; font-size: 12px;"></span>
+        <button onclick="updateTotalBobot()" style="margin-left: 10px; padding: 2px 8px; font-size: 11px; background: #3498db; color: white; border: none; border-radius: 3px; cursor: pointer;">Test</button>
+      </div>
+
+      <div class="criteria-actions">
+        <button onclick="hitungRanking()">Hitung Ranking Siswa</button>
+      </div>
+
+    </div>
+
+    <div class="rangking-card" id="rankingCard">
+
+      <h3>Hasil Perangkingan Siswa</h3>
+
+      <table id="rankingTable">
+        <thead>
+          <tr>
+            <th>Peringkat</th>
+            <th>Nama Siswa</th>
+            <th>Skor Total</th>
+          </tr>
+        </thead>
+
+        <tbody></tbody>
+
+      </table>
+
+      <button onclick="exportToExcel()">Download Hasil</button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- ================= SISTEM PAKAR ================= -->
+
+<div class="pakar-form-container" id="pakar-section">
+
+  <div class="pakar-sidebar">
+    <h2>Nilai Siswa Kita</h2>
+    <ul class="menu">
+      <li onclick="showSection('peramalan')">📈 Peramalan</li>
+      <li onclick="showSection('perangkingan')">🏆 Perangkingan</li>
+      <li class="active" onclick="showSection('pakar')">🧠 Sistem Pakar</li>
+    </ul>
+  </div>
+
+  <div class="pakar-content">
+
+    <h1>Sistem Pakar - Kuis Love Language</h1>
+    <p>Temukan bahasa cinta utama Anda dengan menjawab 8 pertanyaan berikut</p>
+
+    <div class="pakar-card">
+      <h3>Petunjuk</h3>
+      <p>Klik pada pilihan yang paling menggambarkan preferensi Anda. Setiap pertanyaan akan muncul secara berurutan.</p>
+    </div>
+
+    <div id="questionArea" class="question-area">
+      <!-- Questions will be dynamically generated here -->
+    </div>
+
+    <div id="resultContainer" class="result-container" style="display: none;">
+      <!-- Results will be displayed here -->
+    </div>
+
+    <div class="pakar-actions">
+      <button onclick="retakeQuiz()" class="pakar-reset-btn">Mulai Ulang Kuis</button>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
